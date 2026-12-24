@@ -87,8 +87,8 @@ button:focus-visible{outline:4px solid var(--cor);outline-offset:2px}
 <section><h2>小組觀點：數字被低估，低也不等於好</h2>
 <div class="main" style="grid-template-columns:1fr 640px"><div class="card"><div class="lab">12/12 當週，申請件數比前一週少多少（未季調）</div><div class="fig" id="c2"></div></div>
 <div class="col"><div class="card warm mid"><div class="lab">被低估：系統遭網路攻擊</div><div class="num c">至少 17 州</div><div class="note">部分州關閉網站，想申請也送不進去</div></div>
-<div class="card mid"><div class="lab">不等於好：找工作變難</div><div class="num">12.2 <small>週</small></div><div class="note">失業時間中位數，五年新高<br>11 月非農就業減少 6 千人</div></div></div></div>
-<div class="sum"><i>小組判斷</i>公司不太裁人，但也不太請人</div>
+<div class="card mid"><div class="lab">德州最明顯：一週少了 53%</div><div class="num">15.7K → 7.3K</div><div class="note">德州系統停擺，申請件數掉一半以上</div></div></div></div>
+<div class="sum"><i>小組判斷</i>低不等於好：11 月就業減少 6 千人，失業時間也拉長到 12.2 週</div>
 <div class="src">資料：<a href="https://www.dol.gov/ui/data.pdf?release=20261223">美國勞工部 12/17 新聞稿</a>、<a href="https://www.koreatimes.co.kr/world/20261218/us-weekly-jobless-claims-back-at-more-than-57-year-lows">Reuters 12/17</a></div></section>
 
 <section><h2>預期落差：比市場預期少 9K</h2>
@@ -99,24 +99,23 @@ button:focus-visible{outline:4px solid var(--cor);outline-offset:2px}
 <div class="sum"><i>落差解釋</i>人還在，只是申請被延後了</div>
 <div class="src">資料：Reuters <a href="https://finance.yahoo.com/economy/articles/us-weekly-jobless-claims-unchanged-135102556.html">12/23</a>、<a href="https://www.koreatimes.co.kr/world/20261218/us-weekly-jobless-claims-back-at-more-than-57-year-lows">12/17</a>、<a href="https://krro.com/2026/12/10/us-weekly-jobless-claims-increase-moderately-3/">12/10</a>、<a href="https://whbl.com/2026/12/03/us-weekly-jobless-claims-decline-further-3/">12/3</a>、<a href="https://piqmarkets.com/story/us-jobless-claims-fall-to-189-000-below-economists-200-000-forecast">11/25</a>；<a href="https://gsmglobalnews.com/article/d20261223-gap0557-claims1.html">原始件數</a>。原因為小組推論。</div></section>
 
-<section><h2>預測方法：上週的值，加上會補回來的申請</h2>
-<div class="main steps"><div class="card"><div class="lab">起點：最新一週</div><div class="num">181K</div><div class="note">三種做法中誤差最小</div></div>
-<div class="card"><div class="lab">缺口：攻擊前平均減最新值</div><div class="num">11.25K</div><div class="note">192.25K − 181K</div></div>
-<div class="card"><div class="lab">恢復比例：已恢復的州</div><div class="num">3 / 9</div><div class="note">決定缺口會補回多少</div></div></div>
-<div class="main" style="top:536px;height:430px;grid-template-columns:1fr 1fr"><div class="card"><div class="lab">為什麼用上週值：回測 30 週的平均誤差（千人）</div><div class="fig" id="c4"></div></div>
-<div class="card"><div class="lab">為什麼是 3/9：各州線上申請系統（截至 12/23 查得）</div><div class="chips"><span class="y">✓ 紐澤西</span><span class="y">✓ 威斯康辛</span><span class="y">✓ 喬治亞</span></div>
-<div class="note" style="margin-top:22px;font-weight:700">未恢復或不穩定</div><div class="chips" style="margin-top:12px"><span>德州</span><span>馬里蘭</span><span>堪薩斯</span><span>康乃狄克</span><span>密西西比</span><span>密蘇里</span></div></div></div>
-<div class="src">回測以勞工部季調數列自行計算（5/30 至 12/19 當週）；攻擊前平均為 11/14 至 12/5。州狀態：<a href="https://portal.ct.gov/dol/knowledge-base/articles/reemployct-cyberattack-recovery">康州</a>、<a href="https://dol.georgia.gov/blog-post/2026-12-21/unemployment-insurance-system-back-online">喬治亞</a>、<a href="https://kansasreflector.com/2026/12/23/some-kansans-go-without-unemployment-payments-ahead-of-holidays-as-state-recovers-from-data-breach/">堪薩斯</a>、<a href="https://globaloilshock.com/en/ai-security/unemployment-website-cyberattack/">其他州彙整</a></div></section>
+<section><h2>預測方法：上週值，減假期影響，加回補件</h2>
+<div class="main steps"><div class="card"><div class="lab">起點：最新一週</div><div class="num">181K</div><div class="note">回測 30 週，比用平均值更準</div></div>
+<div class="card"><div class="lab">聖誕週：過去五年平均變化</div><div class="num">−10.6K</div><div class="note">2021 至 2025 年都下降</div></div>
+<div class="card"><div class="lab">補件：缺口 × 已恢復的權重</div><div class="num">+4.95K</div><div class="note">11.25K × 44%，沒有前例可回測</div></div></div>
+<div class="main" style="top:536px;height:430px;grid-template-columns:1fr 1fr"><div class="card"><div class="lab">聖誕週比前一週的變化（季調後，千人）</div><div class="fig" id="c4"></div></div>
+<div class="card"><div class="lab">權重：各州平時申請件數占 9 州的比例</div><div class="fig" id="c6"></div></div></div>
+<div class="src">缺口＝攻擊前四週平均 192.25K − 181K。聖誕調整使近四年誤差由 11.0K 降到 2.8K；補件沒有前例，無法回測。資料：<a href="https://oui.doleta.gov/unemploy/archive.asp">勞工部歷年新聞稿</a>；州狀態：<a href="https://dol.georgia.gov/blog-post/2026-12-21/unemployment-insurance-system-back-online">喬治亞</a>、<a href="https://portal.ct.gov/dol/knowledge-base/articles/reemployct-cyberattack-recovery">康州</a>、<a href="https://globaloilshock.com/en/ai-security/unemployment-website-cyberattack/">其他州彙整</a></div></section>
 
-<section><h2>預測結論：下一期 185K，小幅回升</h2>
-<div class="main" style="grid-template-columns:720px 1fr"><div class="card dark mid"><div class="lab">12/26 當週預測</div><div class="num" style="font-size:210px;letter-spacing:-8px">185K</div>
-<div class="f">181 ＋ 11.25 × 3/9 ＝ 184.75</div><div class="note" style="margin-top:22px;font-size:34px">預測區間 177K 至 193K（±8K）</div></div>
+<section><h2>預測結論：下一期 175K，再小幅下降</h2>
+<div class="main" style="grid-template-columns:760px 1fr"><div class="card dark mid"><div class="lab">12/26 當週預測</div><div class="num" style="font-size:210px;letter-spacing:-8px">175K</div>
+<div class="f" style="font-size:40px;gap:12px">181 − 10.6 ＋ 11.25 × 44% ＝ 175.35</div><div class="note" style="margin-top:22px;font-size:34px">預測區間 167K 至 183K（±8K）</div></div>
 <div class="card" style="gap:8px;justify-content:space-between"><div class="lab">風險：補件回來多少，結果就差多少</div>
-<div class="sc"><div><strong>沒有補回</strong><span>假期再延後</span></div><div class="bar"><i style="width:4%"></i></div><b>181K</b></div>
-<div class="sc on"><div><strong>補回 3/9</strong><span>我們的預測</span></div><div class="bar"><i style="width:33.3%"></i></div><b class="c">185K</b></div>
-<div class="sc"><div><strong>全部補回</strong><span>各州都恢復</span></div><div class="bar"><i style="width:100%"></i></div><b>192K</b></div>
-<div class="note">六個州還沒恢復，所以不會一次補齊</div></div></div>
-<div class="sum"><i>結論</i>回升不代表裁員變多，而是延後的申請補回來了</div>
+<div class="sc"><div><strong>沒有補回</strong><span>假期再延後</span></div><div class="bar"><i style="width:4%"></i></div><b>170K</b></div>
+<div class="sc on"><div><strong>補回 44%</strong><span>我們的預測</span></div><div class="bar"><i style="width:44%"></i></div><b class="c">175K</b></div>
+<div class="sc"><div><strong>全部補回</strong><span>各州都恢復</span></div><div class="bar"><i style="width:100%"></i></div><b>182K</b></div>
+<div class="note">占比最大的德州還沒恢復，不會一次補齊</div></div></div>
+<div class="sum"><i>結論</i>下降主要是假期因素，不代表就業變好</div>
 <div class="src">±8K 為沿用上週值 30 週的均方根誤差。公布時間為台灣時間 12/31 21:30。小組自行計算。</div></section>
 
 <div id="tip"></div>
@@ -150,9 +149,16 @@ s+=T(0,y+12,d,32,`font-weight="${l?800:500}"`)+`<line x1="${X(a)}" x2="${X(e)}" 
 +T(X(a)+(hi?28:-28),y+12,a,32,`text-anchor="${hi?'start':'end'}" font-weight="800"`)+T(X(e)+(hi?-26:26),y+12,e,32,`text-anchor="${hi?'end':'start'}"`)
 +T(980,y+13,(a>e?'+':'−')+Math.abs(a-e)+'K',38,`text-anchor="end" font-weight="800"${l?` style="fill:${O}"`:''}`)+`<rect x="0" y="${y-40}" width="980" height="80" fill="transparent" data-t="${d} 當週：預期 ${e}K，公布 ${a}K"/>`});
 $('c3').innerHTML=svg(1000,470,s,'近五週有四週低於預期，最新一週公布 181K，預期 190K')}
-{const mae=n=>{let t=0;for(let i=4;i<D.length;i++)t+=Math.abs(D[i]-D.slice(i-n,i).reduce((a,b)=>a+b)/n);return t/(D.length-4)};let s='';
-[['沿用上週值',1],['近兩週平均',2],['近四週平均',4]].forEach(([n,k],i)=>{const v=mae(k),y=14+i*98;s+=T(0,y+44,n,34,`font-weight="${i?500:900}"`)+`<rect x="200" y="${y}" width="${v*68}" height="64" rx="12" fill="${i?G:B}" data-t="${n}：平均誤差 ${v.toFixed(2)}K"/>`+T(200+v*68+18,y+47,v.toFixed(1),42,'font-weight="800"')});
-$('c4').innerHTML=svg(790,290,s,'平均誤差：沿用上週值 5.9，近兩週平均 6.5，近四週平均 7.3')}
+// 勞工部季調後：聖誕節所在那一週與前一週（千人）
+{const R=[[2021,220,211],[2022,213,206],[2023,213,198],[2024,219,209],[2025,215,203]],avg=R.reduce((t,[,a,b])=>t+b-a,0)/5,y=v=>40-v*13;let s=`<line x1="0" x2="790" y1="40" y2="40" stroke="${M}" stroke-width="2"/>`;
+R.forEach(([n,a,b],i)=>{const x=10+i*128,v=b-a;s+=T(x+45,26,n,28,`text-anchor="middle" style="fill:${M}"`)+`<path d="M${x} 41h90V${y(v)-12}a12 12 0 0 1-12 12h-66a12 12 0 0 1-12-12Z" fill="${B}" data-t="${n} 年：${a}K → ${b}K"/>`+T(x+45,86,'−'+-v,36,'text-anchor="middle" font-weight="800" style="fill:#fff"')});
+s+=`<line x1="0" x2="640" y1="${y(avg)}" y2="${y(avg)}" stroke="${O}" stroke-width="4" stroke-dasharray="10 8"/>`+T(654,y(avg)-4,'平均',30,`font-weight="700" style="fill:${O}"`)+T(654,y(avg)+36,'−'+(-avg).toFixed(1),40,`font-weight="800" style="fill:${O}"`);
+$('c4').innerHTML=svg(790,290,s,'聖誕週變化：2021 年 −9、2022 年 −7、2023 年 −15、2024 年 −10、2025 年 −12，平均 −10.6')}
+// 各州未季調申請件數，11/14、11/21、11/28、12/5 四週（勞工部）
+{const W=[['紐澤西',1,[9771,9158,9374,11593]],['威斯康辛',1,[3162,3101,4251,6595]],['喬治亞',1,[3792,3592,2271,6456]],['德州',0,[14047,14564,9419,15707]],['康乃狄克',0,[2357,2945,2995,3498]],['密蘇里',0,[2331,2643,2295,2881]],['馬里蘭',0,[2157,2297,2194,2194]],['堪薩斯',0,[1147,1147,1006,1732]],['密西西比',0,[731,767,973,1179]]].map(([n,u,a])=>[n,u,a.reduce((x,y)=>x+y)]),t=W.reduce((x,w)=>x+w[2],0),p=u=>W.filter(w=>w[1]==u).reduce((x,w)=>x+w[2],0)/t*100;
+let s='';[[1,B,'已恢復'],[0,G,'未恢復或不穩定']].forEach(([u,c,n],i)=>{const y=8+i*142;s+=`<rect x="0" y="${y}" width="${p(u)*10}" height="66" rx="12" fill="${c}" data-t="${n} ${p(u).toFixed(1)}%"/>`+T(p(u)*10+18,y+49,Math.round(p(u))+'%',46,'font-weight="800"')+T(20,y+45,n,32,`font-weight="700" style="fill:${u?'#fff':'#1f2547'}"`);
+const q=W.filter(w=>w[1]==u),f=w=>w[0]+' '+Math.round(w[2]/t*100)+'%';s+=u?T(0,y+110,q.map(f).join('　'),30,`style="fill:${M}"`):T(0,y+110,q.slice(0,3).map(f).join('　'),30,`style="fill:${M}"`)+T(0,y+150,q.slice(3).map(f).join('　'),30,`style="fill:${M}"`)});
+$('c6').innerHTML=svg(790,300,s,'已恢復的三州占 44%，未恢復或不穩定的六州占 56%，其中德州 32%')}
 const S=[...document.querySelectorAll('section')],N=[...document.querySelectorAll('#top button')];let c=0;
 const go=(n,h=1)=>{c=Math.max(0,Math.min(S.length-1,n));S.forEach((e,i)=>e.classList.toggle('on',i==c));N.forEach((e,i)=>e.classList.toggle('on',i+1==c));$('stage').classList.toggle('cov',!c);$('pg').textContent=c?c+' / 5':'封面';$('prev').disabled=!c;$('next').disabled=c==5;$('tip').style.display='none';if(h)try{history.replaceState(null,'','#p'+c)}catch{}};
 const fromHash=()=>go(+(location.hash.match(/^#p(\d)$/)||[0,0])[1],0);
